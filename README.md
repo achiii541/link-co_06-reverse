@@ -14,7 +14,7 @@ SSO 与 GRIC 双链由后台 Worker 自动滚动续期（30 天窗口每次刷�
 | 目录 | 内容 |
 |---|---|
 | `app/` | **Flutter 车控 App 完整工程**（当前可用版本）。根目录 `HANDOFF.md` 是项目最新状态文档；`lib/core/` 是认证栈（appauth.dart=app-services、gric.dart=GRIC 签名+刷新链、token.dart=凭证中心）；`test/` 含桥全链回归测试；`tools/` 是逆向工作集（抓包捕获、MMKV 样本、脚本、过程截图） |
-| `docs/` | 逆向文档。`协议与签名速查.md`（可复现的协议细节）、`攻关时间线与教训.md`（卡点复盘）、`领克车控自研总体方案.md`（早期总体方案）、`mi10s-findings/`（官方 App 内存 dump 分析记录）、`gric_candidates.json`（签名密钥候选） |
+| `docs/` | 逆向文档。`协议与签名速查.md`（可复现的协议细节）、`攻关时间线与教训.md`（卡点复盘）、`领克车控自研总体方案.md`（早期总体方案）、`early-notes/`（最早期研究笔记：REVERSE_NOTES、SSO_LOGIN_FLOW、VEHICLE_CONTROL_API 等 6 篇）、`mi10s-findings/`（官方 App 内存 dump 分析记录）、`gric_candidates.json`（签名密钥候选） |
 | `captures/` | 抓包产物：`captured_flows.json`（官方 App 79 条流量）、`gric_capture.har`、`capture.flows` |
 | `scripts-legacy/` | 早期 Python 客户端与内存 dump 脚本（`gric_client_reference.py` 等）、mitm 配置 |
 | `references/` | 收集的开源参考项目（LynkCoHelper、lynkco-checkin、Hass-Lynk-Co 等，已去 .git） |
@@ -48,15 +48,20 @@ SSO 与 GRIC 双链由后台 Worker 自动滚动续期（30 天窗口每次刷�
 
 转公开前请清除以上文件或整体脱敏。所有 token 可由一次重新登录重新铸造，删除不影响能力。
 
-## 大体积排除项（不在仓库，本地另有留存）
+## 大体积排除项（2026-11-13 本地源已全部删除，本仓库是唯一留存）
 
-| 内容 | 位置 |
-|---|---|
-| 官方 App 2GB 内存 dump ×2 | `C:\Users\PC\Desktop\fifa\linkco\mi10s_extract\` |
-| 官方 App APK（303MB） | `D:\interestingThing\myLk06\tools\base_lk.apk` |
-| frida-server 二进制 | myLk06/tools（官网可下，勿随启，几维壳检测） |
-| App 构建产物 | `flutter build apk --release` 重新生成 |
-| boot.img / Magisk 镜像 | `C:\Users\PC\Desktop\fifa\lynk_car_control\` |
+原分析用大文件未入仓库，已随本地清理删除：
+
+| 内容 | 原位置（已删除） | 再获取方式 |
+|---|---|---|
+| 官方 App 内存 dump ×2（约8GB） | Desktop\fifa\linkco\mi10s_extract | 不可恢复；分析结论已沉淀于 docs/mi10s-findings |
+| 官方 App APK（303MB） | myLk06\tools\base_lk.apk | 应用商店重下 / 手机已装版本提取 |
+| frida-server 二进制 | myLk06\tools | GitHub releases（hluwa/strongR-frida 或 frida） |
+| App 构建产物 | myLk06\build | `cd app && flutter build apk --release` |
+| boot.img / Magisk 镜像 | Desktop\fifa\lynk_car_control | Magisk.apk 已在 references 时代常见渠道可下 |
+| 早期工具链副本（tools/out2 等 1GB+） | Desktop\fifa\lk\linkco | 不可恢复；结论已沉淀于 docs/early-notes |
+
+> `Desktop\fifa\lk` 残留一个空目录壳（为本工作会话的工作目录所占用），关闭本会话后手动删除即可。
 
 ## 上传 Gitee（私有仓库）
 
