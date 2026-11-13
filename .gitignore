@@ -1,0 +1,19 @@
+# OS 杂物
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# 大型二进制防护（误拷保险，正式产物不进库）
+*.apk
+*.tar
+*.xz
+memdump*/
+.fs16
+
+# Python
+__pycache__/
+*.pyc
+
+# 临时
+*.log.bak
+*.tmp

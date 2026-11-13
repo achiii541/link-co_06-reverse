@@ -1,0 +1,330 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Inicio de sesión Lynk & Co",
+        "description": "Haz clic en Siguiente para generar la URL de inicio de sesión."
+      },
+      "auth_url": {
+        "title": "Abrir URL de inicio de sesión",
+        "description": "1. Abre las DevTools del navegador (F12) > pestaña Red > activa Conservar registro\n2. Abre esta URL en tu navegador:\n\n{auth_url}\n\n3. Inicia sesión con tu correo electrónico, contraseña y código MFA por SMS de Lynk & Co\n4. Después del MFA, el navegador fallará en msauth://\n5. En la pestaña Red de DevTools, busca la solicitud 302 > Encabezados de respuesta > Ubicación\n6. Copia la URL completa msauth://...\n\nHaz clic en Siguiente cuando estés listo para pegar la URL."
+      },
+      "paste_redirect": {
+        "title": "Pegar URL de redirección",
+        "description": "Pega la URL completa msauth://... del encabezado Ubicación de las DevTools del navegador.",
+        "data": {
+          "redirect_url": "URL de redirección"
+        }
+      }
+    },
+    "error": {
+      "no_code": "No se encontró código de autorización en la URL",
+      "exchange_failed": "Error al intercambiar el código por tokens. El código puede haber expirado — inténtalo de nuevo.",
+      "no_token": "No se recibió token de acceso",
+      "session_failed": "Error en la validación de sesión",
+      "no_vehicles": "No se encontraron vehículos en esta cuenta"
+    },
+    "abort": {
+      "already_configured": "Esta cuenta ya está configurada",
+      "reauth_successful": "La reautenticación se ha completado correctamente.",
+      "wrong_account": "La cuenta con la que has iniciado sesión no es la configurada para esta entrada. Inicia sesión con la misma cuenta de Lynk & Co."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Intervalo de actualización (minutos)",
+          "driving_interval": "Intervalo de actualización en marcha (minutos)"
+        },
+        "data_description": {
+          "scan_interval": "Frecuencia de obtención de datos del vehículo (15–180 minutos)",
+          "driving_interval": "Frecuencia de obtención de datos cuando el coche está en marcha (1–60 minutos)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_level": { "name": "Nivel de batería" },
+      "battery_range": { "name": "Autonomía eléctrica" },
+      "charging_status": { "name": "Estado de carga" },
+      "charging_speed": { "name": "Velocidad de carga" },
+      "charging_time_remaining": { "name": "Tiempo de carga restante" },
+      "charge_limit": { "name": "Límite de carga" },
+      "power_consumption": { "name": "Consumo eléctrico medio" },
+      "interior_temperature": { "name": "Temperatura interior" },
+      "target_temperature": { "name": "Temperatura objetivo" },
+      "climate_status": { "name": "Estado de la climatización" },
+      "heater_steering_wheel": { "name": "Calefacción del volante" },
+      "heater_windshield": { "name": "Calefacción del parabrisas" },
+      "heater_front_left_seat": { "name": "Calefacción asiento delantero izquierdo" },
+      "heater_front_right_seat": { "name": "Calefacción asiento delantero derecho" },
+      "heater_rear_left_seat": { "name": "Calefacción asiento trasero izquierdo" },
+      "heater_rear_center_seat": { "name": "Calefacción asiento trasero central" },
+      "heater_rear_right_seat": { "name": "Calefacción asiento trasero derecho" },
+      "lock_status": { "name": "Cierre centralizado" },
+      "address": { "name": "Dirección" },
+      "fuel_level": { "name": "Nivel de combustible" },
+      "fuel_range": { "name": "Autonomía de combustible" },
+      "fuel_consumption": { "name": "Consumo medio de combustible" },
+      "fuel_type": { "name": "Tipo de combustible" },
+      "odometer": { "name": "Cuentakilómetros" },
+      "battery_capacity": { "name": "Capacidad de la batería" },
+      "battery_energy": { "name": "Energía de la batería" },
+      "tank_capacity": { "name": "Capacidad del depósito" },
+      "fuel_level_liters": { "name": "Nivel de combustible" },
+      "last_updated": { "name": "Última actualización" },
+      "last_updated_fuel": { "name": "Última actualización (combustible)" },
+      "last_updated_location": { "name": "Última actualización (ubicación)" },
+      "last_updated_climate": { "name": "Última actualización (climatización)" }
+    },
+    "binary_sensor": {
+      "doors": { "name": "Puertas" },
+      "windows": { "name": "Ventanas" },
+      "sunroof": { "name": "Techo solar" },
+      "hood": { "name": "Capó" },
+      "trunk": { "name": "Maletero" },
+      "car_running": { "name": "Coche en marcha" }
+    },
+    "lock": {
+      "door_lock": { "name": "Cerradura de puertas" },
+      "glovebox_lock": { "name": "Guantera" }
+    },
+    "switch": {
+      "charging": { "name": "Carga" }
+    },
+    "climate": {
+      "climate": { "name": "Climatización" }
+    },
+    "button": {
+      "refresh": { "name": "Actualizar datos" },
+      "request_location": { "name": "Actualizar ubicación" }
+    },
+    "device_tracker": {
+      "location": { "name": "Ubicación" }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Actualizar sensores",
+      "description": "Forzar una actualización inmediata de todos los sensores del vehículo.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Número de identificación del vehículo (opcional si solo hay un vehículo)"
+        }
+      }
+    },
+    "request_location": {
+      "name": "Actualizar ubicación",
+      "description": "Pedir al vehículo que informe de su posición actual.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Número de identificación del vehículo (opcional si solo hay un vehículo)"
+        }
+      }
+    },
+    "flash_lights": {
+      "name": "Parpadear luces",
+      "description": "Hacer parpadear las luces del vehículo.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Número de identificación del vehículo (opcional si solo hay un vehículo)"
+        }
+      }
+    },
+    "honk_horn": {
+      "name": "Tocar el claxon",
+      "description": "Tocar el claxon del vehículo.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Número de identificación del vehículo (opcional si solo hay un vehículo)"
+        }
+      }
+    },
+    "open_sunroof": {
+      "name": "Abrir techo solar",
+      "description": "Abrir el techo solar del vehículo.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Número de identificación del vehículo (opcional si solo hay un vehículo)"
+        }
+      }
+    },
+    "close_sunroof": {
+      "name": "Cerrar techo solar",
+      "description": "Cerrar el techo solar del vehículo.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Número de identificación del vehículo (opcional si solo hay un vehículo)"
+        }
+      }
+    },
+    "set_charge_limit": {
+      "name": "Establecer límite de carga",
+      "description": "Establecer el porcentaje de límite de carga de la batería.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Número de identificación del vehículo (opcional si solo hay un vehículo)"
+        },
+        "percent": {
+          "name": "Porcentaje",
+          "description": "Límite de carga (50-100%)"
+        }
+      }
+    },
+    "start_charging": {
+      "name": "Iniciar carga",
+      "description": "Iniciar la carga del vehículo.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Número de identificación del vehículo (opcional si solo hay un vehículo)"
+        }
+      }
+    },
+    "stop_charging": {
+      "name": "Detener carga",
+      "description": "Detener la carga del vehículo.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Número de identificación del vehículo (opcional si solo hay un vehículo)"
+        }
+      }
+    },
+    "start_ventilate": {
+      "name": "Iniciar ventilación",
+      "description": "Abrir ligeramente todas las ventanillas para ventilar el vehículo.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Número de identificación del vehículo (opcional si solo hay un vehículo)"
+        }
+      }
+    },
+    "stop_ventilate": {
+      "name": "Detener ventilación",
+      "description": "Cerrar las ventanillas abiertas para la ventilación.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Número de identificación del vehículo (opcional si solo hay un vehículo)"
+        }
+      }
+    },
+    "start_heaters": {
+      "name": "Iniciar calefacción",
+      "description": "Iniciar la calefacción de asientos/volante del vehículo.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Número de identificación del vehículo (opcional si solo hay un vehículo)"
+        },
+        "heaters": {
+          "name": "Calefactores",
+          "description": "Calefactores a activar"
+        }
+      }
+    },
+    "stop_heaters": {
+      "name": "Detener calefacción",
+      "description": "Detener la calefacción de asientos/volante del vehículo.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Número de identificación del vehículo (opcional si solo hay un vehículo)"
+        },
+        "heaters": {
+          "name": "Calefactores",
+          "description": "Calefactores a desactivar"
+        }
+      }
+    },
+    "start_conditioning": {
+      "name": "Iniciar aire acondicionado",
+      "description": "Iniciar el aire acondicionado del vehículo a una temperatura objetivo.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Número de identificación del vehículo (opcional si solo hay un vehículo)"
+        },
+        "temp": {
+          "name": "Temperatura",
+          "description": "Temperatura objetivo (16-28°C)"
+        }
+      }
+    },
+    "stop_conditioning": {
+      "name": "Detener aire acondicionado",
+      "description": "Detener el aire acondicionado del vehículo.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Número de identificación del vehículo (opcional si solo hay un vehículo)"
+        }
+      }
+    },
+    "lock_door": {
+      "name": "Bloquear puertas",
+      "description": "Bloquear las puertas del vehículo.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Número de identificación del vehículo (opcional si solo hay un vehículo)"
+        }
+      }
+    },
+    "unlock_door": {
+      "name": "Desbloquear puertas",
+      "description": "Desbloquear las puertas del vehículo.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Número de identificación del vehículo (opcional si solo hay un vehículo)"
+        }
+      }
+    },
+    "lock_glovebox": {
+      "name": "Bloquear guantera",
+      "description": "Bloquear la guantera con un código PIN.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Número de identificación del vehículo (opcional si solo hay un vehículo)"
+        },
+        "pin": {
+          "name": "PIN",
+          "description": "Código PIN de 4 dígitos"
+        }
+      }
+    },
+    "unlock_glovebox": {
+      "name": "Desbloquear guantera",
+      "description": "Desbloquear la guantera.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Número de identificación del vehículo (opcional si solo hay un vehículo)"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "action_not_supported": { "message": "{action} no está habilitado para el {model} ({model_code}, tipo de guía {guide_type}): aún no se ha confirmado que funcione en este modelo. Si te funciona en la app de Lynk & Co, infórmalo para que se pueda habilitar: {support_url}" },
+    "action_not_permitted": { "message": "El coche no permite {action} en este momento. La mayoría de las acciones solo funcionan con el coche cerrado y la llave fuera del vehículo." }
+  },
+  "issues": {
+    "unknown_model": {
+      "title": "Modelo Lynk & Co desconocido {model_code}",
+      "description": "Este coche informa el código de modelo {model_code} y el tipo de guía {guide_type}, para los que esta integración aún no tiene un archivo de funciones. Solo están habilitadas las funciones que funcionan en todos los modelos Lynk & Co (sensores, cierre de puertas, luces, claxon y climatización). Descarga los diagnósticos desde la página del dispositivo y abre un informe de modelo para que se puedan habilitar las demás funciones: {report_url}"
+    }
+  }
+}

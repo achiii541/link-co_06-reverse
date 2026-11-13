@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="flutter.app_token">bearer435027bc-7275-47e4-b570-42698b29cbb5</string>
+    <string name="flutter.mobile">13590517274</string>
+    <string name="flutter.refresh_token">bearer5f06936c-591c-4754-87e5-91ad65c0178d</string>
+    <string name="flutter.svc_token">bearer435027bc-7275-47e4-b570-42698b29cbb5</string>
+    <string name="flutter.device_id">84adef73-9ce7-3942-9429-c63184ad84ad</string>
+</map>

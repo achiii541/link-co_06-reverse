@@ -1,0 +1,20 @@
+{
+  "stsHits": 0,
+  "tiers": [
+    {
+      "name": "STS 现场后 4KB 窗口",
+      "count": 0,
+      "candidates": {}
+    },
+    {
+      "name": "配置对象锚点（deviceModel ±2KB 窗口）",
+      "count": 0,
+      "candidates": {}
+    },
+    {
+      "name": "全堆 32-hex 形态扫描",
+      "count": 0,
+      "candidates": {}
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "domain": "lynkco",
+  "name": "Lynk & Co",
+  "categories": [
+    "vehicles_transport.cars_evs"
+  ],
+  "codeowners": [
+    "@b12e"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/b12e/ha_lynkco_2025/",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/b12e/ha_lynkco_2025",
+  "requirements": [
+    "pkce>=1.0.3"
+  ],
+  "version": "2026.11.0"
+}

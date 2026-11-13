@@ -1,0 +1,330 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lynk & Co Login",
+        "description": "Click Next to generate the login URL."
+      },
+      "auth_url": {
+        "title": "Open Login URL",
+        "description": "1. Open your browser DevTools (F12) > Network tab > enable Persist Logs\n2. Open this URL in your browser:\n\n{auth_url}\n\n3. Log in with your Lynk & Co email, password, and SMS MFA code\n4. After MFA, the browser will fail on msauth://\n5. In DevTools Network tab, find the 302 request > Response Headers > Location\n6. Copy the full msauth://... URL\n\nClick Next when ready to paste the URL."
+      },
+      "paste_redirect": {
+        "title": "Paste Redirect URL",
+        "description": "Paste the full msauth://... URL from the browser DevTools Location header.",
+        "data": {
+          "redirect_url": "Redirect URL"
+        }
+      }
+    },
+    "error": {
+      "no_code": "No authorization code found in the URL",
+      "exchange_failed": "Failed to exchange code for tokens. Code may have expired — try again.",
+      "no_token": "No access token received",
+      "session_failed": "Session validation failed",
+      "no_vehicles": "No vehicles found on this account"
+    },
+    "abort": {
+      "already_configured": "This account is already configured",
+      "reauth_successful": "Re-authentication was successful.",
+      "wrong_account": "The account you logged in with is not the one configured for this entry. Log in with the same Lynk & Co account."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Polling interval (minutes)",
+          "driving_interval": "Polling interval while driving (minutes)"
+        },
+        "data_description": {
+          "scan_interval": "How often to fetch vehicle data (15–180 minutes)",
+          "driving_interval": "How often to fetch data when the car is running (1–60 minutes)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_level": { "name": "Battery level" },
+      "battery_range": { "name": "Electric range" },
+      "charging_status": { "name": "Charging status" },
+      "charging_speed": { "name": "Charging speed" },
+      "charging_time_remaining": { "name": "Charging time remaining" },
+      "charge_limit": { "name": "Charge limit" },
+      "power_consumption": { "name": "Average electric consumption" },
+      "interior_temperature": { "name": "Interior temperature" },
+      "target_temperature": { "name": "Target temperature" },
+      "climate_status": { "name": "Climate status" },
+      "heater_steering_wheel": { "name": "Steering wheel heater" },
+      "heater_windshield": { "name": "Windshield heater" },
+      "heater_front_left_seat": { "name": "Front left seat heater" },
+      "heater_front_right_seat": { "name": "Front right seat heater" },
+      "heater_rear_left_seat": { "name": "Rear left seat heater" },
+      "heater_rear_center_seat": { "name": "Rear center seat heater" },
+      "heater_rear_right_seat": { "name": "Rear right seat heater" },
+      "lock_status": { "name": "Central lock" },
+      "address": { "name": "Address" },
+      "fuel_level": { "name": "Fuel level" },
+      "fuel_range": { "name": "Fuel range" },
+      "fuel_consumption": { "name": "Average fuel consumption" },
+      "fuel_type": { "name": "Fuel type" },
+      "odometer": { "name": "Odometer" },
+      "battery_capacity": { "name": "Battery capacity" },
+      "battery_energy": { "name": "Battery energy" },
+      "tank_capacity": { "name": "Tank capacity" },
+      "fuel_level_liters": { "name": "Fuel level" },
+      "last_updated": { "name": "Last updated" },
+      "last_updated_fuel": { "name": "Last updated (fuel)" },
+      "last_updated_location": { "name": "Last updated (location)" },
+      "last_updated_climate": { "name": "Last updated (climate)" }
+    },
+    "binary_sensor": {
+      "doors": { "name": "Doors" },
+      "windows": { "name": "Windows" },
+      "sunroof": { "name": "Sunroof" },
+      "hood": { "name": "Hood" },
+      "trunk": { "name": "Trunk" },
+      "car_running": { "name": "Car running" }
+    },
+    "lock": {
+      "door_lock": { "name": "Door lock" },
+      "glovebox_lock": { "name": "Glovebox" }
+    },
+    "switch": {
+      "charging": { "name": "Charging" }
+    },
+    "climate": {
+      "climate": { "name": "Climate" }
+    },
+    "button": {
+      "refresh": { "name": "Refresh data" },
+      "request_location": { "name": "Update location" }
+    },
+    "device_tracker": {
+      "location": { "name": "Location" }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Refresh sensors",
+      "description": "Force an immediate refresh of all vehicle sensors.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Vehicle Identification Number (optional if only one vehicle)"
+        }
+      }
+    },
+    "request_location": {
+      "name": "Update location",
+      "description": "Ask the vehicle to report its current position.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Vehicle Identification Number (optional if only one vehicle)"
+        }
+      }
+    },
+    "flash_lights": {
+      "name": "Flash lights",
+      "description": "Flash the vehicle's lights.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Vehicle Identification Number (optional if only one vehicle)"
+        }
+      }
+    },
+    "honk_horn": {
+      "name": "Honk horn",
+      "description": "Honk the vehicle's horn.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Vehicle Identification Number (optional if only one vehicle)"
+        }
+      }
+    },
+    "open_sunroof": {
+      "name": "Open sunroof",
+      "description": "Open the vehicle's sunroof.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Vehicle Identification Number (optional if only one vehicle)"
+        }
+      }
+    },
+    "close_sunroof": {
+      "name": "Close sunroof",
+      "description": "Close the vehicle's sunroof.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Vehicle Identification Number (optional if only one vehicle)"
+        }
+      }
+    },
+    "set_charge_limit": {
+      "name": "Set charge limit",
+      "description": "Set the battery charge limit percentage.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Vehicle Identification Number (optional if only one vehicle)"
+        },
+        "percent": {
+          "name": "Percent",
+          "description": "Charge limit (50-100%)"
+        }
+      }
+    },
+    "start_charging": {
+      "name": "Start charging",
+      "description": "Start charging the vehicle.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Vehicle Identification Number (optional if only one vehicle)"
+        }
+      }
+    },
+    "stop_charging": {
+      "name": "Stop charging",
+      "description": "Stop charging the vehicle.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Vehicle Identification Number (optional if only one vehicle)"
+        }
+      }
+    },
+    "start_ventilate": {
+      "name": "Start ventilation",
+      "description": "Open all windows slightly to ventilate the vehicle.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Vehicle Identification Number (optional if only one vehicle)"
+        }
+      }
+    },
+    "stop_ventilate": {
+      "name": "Stop ventilation",
+      "description": "Close the windows opened by ventilation.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Vehicle Identification Number (optional if only one vehicle)"
+        }
+      }
+    },
+    "start_heaters": {
+      "name": "Start heaters",
+      "description": "Start the vehicle's seat/steering heaters.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Vehicle Identification Number (optional if only one vehicle)"
+        },
+        "heaters": {
+          "name": "Heaters",
+          "description": "Heaters to activate"
+        }
+      }
+    },
+    "stop_heaters": {
+      "name": "Stop heaters",
+      "description": "Stop the vehicle's seat/steering heaters.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Vehicle Identification Number (optional if only one vehicle)"
+        },
+        "heaters": {
+          "name": "Heaters",
+          "description": "Heaters to deactivate"
+        }
+      }
+    },
+    "start_conditioning": {
+      "name": "Start air conditioning",
+      "description": "Start the vehicle's air conditioning at a target temperature.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Vehicle Identification Number (optional if only one vehicle)"
+        },
+        "temp": {
+          "name": "Temperature",
+          "description": "Target temperature (16-28°C)"
+        }
+      }
+    },
+    "stop_conditioning": {
+      "name": "Stop air conditioning",
+      "description": "Stop the vehicle's air conditioning.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Vehicle Identification Number (optional if only one vehicle)"
+        }
+      }
+    },
+    "lock_door": {
+      "name": "Lock doors",
+      "description": "Lock the vehicle's doors.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Vehicle Identification Number (optional if only one vehicle)"
+        }
+      }
+    },
+    "unlock_door": {
+      "name": "Unlock doors",
+      "description": "Unlock the vehicle's doors.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Vehicle Identification Number (optional if only one vehicle)"
+        }
+      }
+    },
+    "lock_glovebox": {
+      "name": "Lock glovebox",
+      "description": "Lock the vehicle's glovebox with a PIN code.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Vehicle Identification Number (optional if only one vehicle)"
+        },
+        "pin": {
+          "name": "PIN",
+          "description": "4-digit PIN code"
+        }
+      }
+    },
+    "unlock_glovebox": {
+      "name": "Unlock glovebox",
+      "description": "Unlock the vehicle's glovebox.",
+      "fields": {
+        "vin": {
+          "name": "VIN",
+          "description": "Vehicle Identification Number (optional if only one vehicle)"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "action_not_supported": { "message": "{action} is not enabled for the {model} ({model_code}, guide type {guide_type}): it has not been confirmed to work on this model yet. If it works for you in the Lynk & Co app, please report it so it can be enabled: {support_url}" },
+    "action_not_permitted": { "message": "The car does not allow {action} right now. Most actions only work while the car is locked and the key is outside the vehicle." }
+  },
+  "issues": {
+    "unknown_model": {
+      "title": "Unknown Lynk & Co model {model_code}",
+      "description": "This car reports model code {model_code} and guide type {guide_type}, which this integration has no feature file for yet. Only features that work on every Lynk & Co model are enabled (sensors, door lock, lights, horn and climate). Please download the diagnostics from the device page and open a model report so the remaining features can be enabled: {report_url}"
+    }
+  }
+}

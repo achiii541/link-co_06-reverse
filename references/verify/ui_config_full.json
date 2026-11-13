@@ -1,0 +1,704 @@
+[
+ {
+  "carType": "01",
+  "carUiName": "01",
+  "displayName": "01",
+  "modelCode": "GX6",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "01",
+  "carUiName": "01_new",
+  "displayName": "01",
+  "modelCode": "GX6-20",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "01",
+  "carUiName": "01_new",
+  "displayName": "01",
+  "modelCode": "GX6-20B",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "01",
+  "carUiName": "01",
+  "displayName": "01",
+  "modelCode": "GX6E03",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "01",
+  "carUiName": "01_new",
+  "displayName": "01 HEV",
+  "modelCode": "GX6-20H",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "01",
+  "carUiName": "01_new",
+  "displayName": "01 PHEV",
+  "modelCode": "GX6-20P",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "01",
+  "carUiName": "01",
+  "displayName": "01 PHEV",
+  "modelCode": "GX6P",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "01",
+  "carUiName": "01",
+  "displayName": "01 PHEV",
+  "modelCode": "GX6PE03",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "01_22",
+  "carUiName": "",
+  "displayName": "01",
+  "modelCode": "CX11-A3",
+  "uiType": 0,
+  "chargerType": 1,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "01_22",
+  "carUiName": "",
+  "displayName": "01",
+  "modelCode": "CX11A3",
+  "uiType": 0,
+  "chargerType": 1,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "01_22",
+  "carUiName": "",
+  "displayName": "01",
+  "modelCode": "CX11A3H",
+  "uiType": 0,
+  "chargerType": 1,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "01_22",
+  "carUiName": "",
+  "displayName": "01",
+  "modelCode": "CX11A3P",
+  "uiType": 0,
+  "chargerType": 1,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "01_25",
+  "carUiName": "01",
+  "displayName": "01",
+  "modelCode": "CX11A3-25",
+  "uiType": 0,
+  "chargerType": 0,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "02",
+  "carUiName": "02",
+  "displayName": "02",
+  "modelCode": "GC5",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "02",
+  "carUiName": "02",
+  "displayName": "02",
+  "modelCode": "GC5-21base",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "02",
+  "carUiName": "02",
+  "displayName": "02",
+  "modelCode": "GC5E03",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "02",
+  "carUiName": "02hb",
+  "displayName": "02 Hatchback",
+  "modelCode": "GC5-21",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "02",
+  "carUiName": "02",
+  "displayName": "02 PHEV",
+  "modelCode": "GC5P",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "02",
+  "carUiName": "02",
+  "displayName": "02 PHEV",
+  "modelCode": "GC5PE03",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "03",
+  "carUiName": "03",
+  "displayName": "03",
+  "modelCode": "GS4",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "03",
+  "carUiName": "03",
+  "displayName": "03",
+  "modelCode": "GS4-21",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "03",
+  "carUiName": "03",
+  "displayName": "03",
+  "modelCode": "GS4E03",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "03",
+  "carUiName": "03",
+  "displayName": "03 PHEV",
+  "modelCode": "GS4P",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "03",
+  "carUiName": "03",
+  "displayName": "03 PHEV",
+  "modelCode": "GS4PE03",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "03",
+  "carUiName": "03plus",
+  "displayName": "03+",
+  "modelCode": "GS4+",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "03",
+  "carUiName": "03plus",
+  "displayName": "03+",
+  "modelCode": "GS4-21+",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "03",
+  "carUiName": "03plus",
+  "displayName": "03+",
+  "modelCode": "GS4-21B",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "03",
+  "carUiName": "03plus",
+  "displayName": "03+",
+  "modelCode": "GS4E03+",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "03",
+  "carUiName": "03plus",
+  "displayName": "03+ PHEV",
+  "modelCode": "GS4P+",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "03",
+  "carUiName": "03plus",
+  "displayName": "03+ PHEV",
+  "modelCode": "GS4PE03+",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "03",
+  "carUiName": "01",
+  "displayName": "领克03",
+  "modelCode": "CS11-A6",
+  "uiType": 0,
+  "chargerType": 0,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "03++",
+  "carUiName": "03",
+  "displayName": "03++公路版",
+  "modelCode": "CS11P1F",
+  "uiType": 0,
+  "chargerType": 0,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "03++",
+  "carUiName": "03",
+  "displayName": "03++赛道版",
+  "modelCode": "CS11P1T",
+  "uiType": 0,
+  "chargerType": 0,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "03_22",
+  "carUiName": "",
+  "displayName": "03",
+  "modelCode": "CS11-A3",
+  "uiType": 0,
+  "chargerType": 1,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "03_22",
+  "carUiName": "",
+  "displayName": "03",
+  "modelCode": "CS11A3",
+  "uiType": 0,
+  "chargerType": 1,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "03_22",
+  "carUiName": "",
+  "displayName": "03",
+  "modelCode": "CS11A3H",
+  "uiType": 0,
+  "chargerType": 1,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "03_22",
+  "carUiName": "",
+  "displayName": "03+",
+  "modelCode": "CS11P2",
+  "uiType": 0,
+  "chargerType": 1,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "03_23",
+  "carUiName": "03",
+  "displayName": "03++",
+  "modelCode": "CS11P1",
+  "uiType": 0,
+  "chargerType": 3,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "03_24",
+  "carUiName": "03",
+  "displayName": "03",
+  "modelCode": "CS11-A4",
+  "uiType": 4,
+  "chargerType": 0,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "03_25",
+  "carUiName": "01",
+  "displayName": "03",
+  "modelCode": "CS11-A5",
+  "uiType": 0,
+  "chargerType": 0,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "03_25",
+  "carUiName": "03+",
+  "displayName": "03+",
+  "modelCode": "CS11P2A",
+  "uiType": 0,
+  "chargerType": 0,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "05",
+  "carUiName": "05",
+  "displayName": "05",
+  "modelCode": "GY5",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "05",
+  "carUiName": "05",
+  "displayName": "05 PHEV",
+  "modelCode": "GY5P",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "05",
+  "carUiName": "05plus",
+  "displayName": "05+",
+  "modelCode": "GY5+",
+  "uiType": 1,
+  "chargerType": 1,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "05_22",
+  "carUiName": "",
+  "displayName": "05",
+  "modelCode": "DCY11-A2",
+  "uiType": 0,
+  "chargerType": 1,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "05_22",
+  "carUiName": "",
+  "displayName": "05",
+  "modelCode": "DCY11A2",
+  "uiType": 0,
+  "chargerType": 1,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "05_22",
+  "carUiName": "",
+  "displayName": "05 HEV",
+  "modelCode": "DCY11A2H",
+  "uiType": 0,
+  "chargerType": 1,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "05_22",
+  "carUiName": "",
+  "displayName": "05 PHEV",
+  "modelCode": "DCY11P",
+  "uiType": 0,
+  "chargerType": 1,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "05_22",
+  "carUiName": "",
+  "displayName": "05+",
+  "modelCode": "DCY11A2+",
+  "uiType": 0,
+  "chargerType": 1,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "06",
+  "carUiName": "06",
+  "displayName": "06",
+  "modelCode": "BX1",
+  "uiType": 2,
+  "chargerType": 2,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "06",
+  "carUiName": "06",
+  "displayName": "06",
+  "modelCode": "BX1-A1",
+  "uiType": 2,
+  "chargerType": 2,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "06",
+  "carUiName": "06",
+  "displayName": "06",
+  "modelCode": "BX11",
+  "uiType": 2,
+  "chargerType": 2,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "06",
+  "carUiName": "06",
+  "displayName": "06 MHEV",
+  "modelCode": "BX1G",
+  "uiType": 2,
+  "chargerType": 2,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "06",
+  "carUiName": "06",
+  "displayName": "06 MHEV",
+  "modelCode": "BX1G-A1",
+  "uiType": 2,
+  "chargerType": 2,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "06",
+  "carUiName": "06",
+  "displayName": "06 PHEV",
+  "modelCode": "BX11P",
+  "uiType": 2,
+  "chargerType": 2,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "06",
+  "carUiName": "06",
+  "displayName": "06 PHEV",
+  "modelCode": "BX1P",
+  "uiType": 2,
+  "chargerType": 2,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "06",
+  "carUiName": "06",
+  "displayName": "06 PHEV",
+  "modelCode": "BX1P-A1",
+  "uiType": 2,
+  "chargerType": 2,
+  "driveRecorder": 1
+ },
+ {
+  "carType": "06_22",
+  "carUiName": "06",
+  "displayName": "06",
+  "modelCode": "BX11-A1",
+  "uiType": 2,
+  "chargerType": 2,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "06_22",
+  "carUiName": "06",
+  "displayName": "06",
+  "modelCode": "BX11A1",
+  "uiType": 2,
+  "chargerType": 2,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "06_22",
+  "carUiName": "06",
+  "displayName": "06 PHEV",
+  "modelCode": "BX11A1P",
+  "uiType": 2,
+  "chargerType": 2,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "06_23",
+  "carUiName": "06",
+  "displayName": "06",
+  "modelCode": "BX11A2",
+  "uiType": 0,
+  "chargerType": 3,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "06_23",
+  "carUiName": "06",
+  "displayName": "06 PHEV",
+  "modelCode": "BX11A2P",
+  "uiType": 0,
+  "chargerType": 3,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "06_25",
+  "carUiName": "06",
+  "displayName": "06 25款",
+  "modelCode": "BX11-A3",
+  "uiType": 0,
+  "chargerType": 0,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "06_25",
+  "carUiName": "06",
+  "displayName": "06 25款",
+  "modelCode": "BX11B1",
+  "uiType": 0,
+  "chargerType": 0,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "07",
+  "carUiName": "07",
+  "displayName": "07",
+  "modelCode": "L743",
+  "uiType": 4,
+  "chargerType": 0,
+  "driveRecorder": 0
+ },
+ {
+  "carType": "08",
+  "carUiName": "08",
+  "displayName": "08",
+  "modelCode": "DX11",
+  "uiType": 4,
+  "chargerType": 0,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "09",
+  "carUiName": "",
+  "displayName": "09 MHEV",
+  "modelCode": "EX11",
+  "uiType": 3,
+  "chargerType": 3,
+  "driveRecorder": 0
+ },
+ {
+  "carType": "09",
+  "carUiName": "",
+  "displayName": "09 PHEV",
+  "modelCode": "EX11P",
+  "uiType": 3,
+  "chargerType": 3,
+  "driveRecorder": 0
+ },
+ {
+  "carType": "09_22",
+  "carUiName": "",
+  "displayName": "09",
+  "modelCode": "EX11-A2",
+  "uiType": 0,
+  "chargerType": 3,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "09_22",
+  "carUiName": "",
+  "displayName": "09",
+  "modelCode": "EX11A2",
+  "uiType": 0,
+  "chargerType": 3,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "09_22",
+  "carUiName": "",
+  "displayName": "09 PHEV",
+  "modelCode": "EX11A2P",
+  "uiType": 0,
+  "chargerType": 3,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "09_23",
+  "carUiName": "09",
+  "displayName": "09",
+  "modelCode": "EX11A3",
+  "uiType": 0,
+  "chargerType": 3,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "09_23",
+  "carUiName": "09",
+  "displayName": "09 PHEV",
+  "modelCode": "EX11A3P",
+  "uiType": 0,
+  "chargerType": 3,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "09_23",
+  "carUiName": "09",
+  "displayName": "09 PHEV",
+  "modelCode": "EX11A3PM",
+  "uiType": 0,
+  "chargerType": 3,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "09_24",
+  "carUiName": "09",
+  "displayName": "09 MHEV24款",
+  "modelCode": "EX11B1",
+  "uiType": 0,
+  "chargerType": 0,
+  "driveRecorder": 0
+ },
+ {
+  "carType": "Z20",
+  "carUiName": "Z20",
+  "displayName": "Z20",
+  "modelCode": "E335",
+  "uiType": 4,
+  "chargerType": 0,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "Zero",
+  "carUiName": "Zero",
+  "displayName": "Zero",
+  "modelCode": "E371",
+  "uiType": 4,
+  "chargerType": 0,
+  "driveRecorder": 2
+ },
+ {
+  "carType": "领克03",
+  "carUiName": "03",
+  "displayName": "03",
+  "modelCode": "CS11P2B",
+  "uiType": 0,
+  "chargerType": 0,
+  "driveRecorder": 2
+ }
+]

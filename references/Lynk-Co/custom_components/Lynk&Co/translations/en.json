@@ -1,0 +1,32 @@
+{
+    "config": {
+        "title": "Lynk&Co",
+        "step": {
+            "user": {
+                "title": "Lynk&Co",
+                "description": "If you need help with the configuration have a look here: https://github.com/fineemb/Lynk-Co",
+                "data": {
+                    "password": "Password",
+                    "username": "Username"
+                }
+            }
+        },
+        "error": {
+            "login_url_failed": "Login failed"
+        },
+        "abort": {
+            "single_instance_allowed": "Only a single configuration of Lynk&Co is allowed.",
+            "already_configured": "This is already configured."
+        }
+    },
+    "options": {
+        "step": {
+            "user": {
+                "data": {
+                    "scan_interval": "Scan interval"
+                },
+                "description": "Scan interval"
+            }
+        }
+    }
+}

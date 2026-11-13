@@ -1,0 +1,27 @@
+{
+  "time": "2026-11-13T10:14:30.763390",
+  "appToken": "bearerb48b15cd-d54a-4f4d-a9a0-1b9a8a2d5a00",
+  "ssoRefreshToken": "bearerea35dbdb-6315-40b7-80e7-ae8702050de1",
+  "accessCode": "1570743664421617664",
+  "gricJwt": "eyJraWQiOiJmNDgzZmI2ZGM3MTc0ZTEwYmQ0ZWM4NTk2NWE3ZjI4ZCIsInR5cCI6IkpXVCIsImFsZyI6IlJTMjU2In0.eyJzdWIiOiIzNjk0ODgyNDYzMjY5NTg1MjY4Iiwib3BlbklkIjoiMzY5NDg4MjQ2MzI2OTU4NTI2OCIsImlzcyI6Imh0dHBzOi8vZ3JpYy1taWQtaW5uZXIuZ2VlbHkuY29tL21zLWF1dGgtc2VydmljZS9pbm5lci92MS4wL29hdXRoL2luZm8iLCJ0eXAiOiJCZWFyZXIiLCJlbnYiOiJQUk9EIiwidXNlcklkIjoiMTI5MjE4NTQiLCJkZXZpY2VJZCI6ImEwZmVjZmRlLWFmMzctNGJlZS1iNjQ2LWZkOTZhZDVjYWU1YSIsInNpZCI6IjFlOTZmOTE2LWU4OWQtNDI5Yi04NWNkLWE4MzM3OGJmYTY3ZCIsImF1ZCI6ImF1dGhfY2xpZW50X2x5bmtjb19waG9uZSIsImFjciI6IjEiLCJuYmYiOjE3OTQ1MzYwNzMsImF6cCI6ImF1dGhfY2xpZW50X2x5bmtjb19waG9uZSIsInNjb3BlIjoiIiwiZXhwIjoxNzk1MTQwODczLCJzZXNzaW9uX3N0YXRlIjoiMWU5NmY5MTYtZTg5ZC00MjliLTg1Y2QtYTgzMzc4YmZhNjdkIiwiaWF0IjoxNzk0NTM2MDczLCJicmFuZCI6IkxZTktDTyIsImp0aSI6ImQzNzc2ZTFlLTk1MWItNDJiNi04YmIzLTQyY2I4ZTIxMDYyZSJ9.PrG-89oOKXhbw-nc-u5xGu0I5rsnhVioMeI4UuUwisd7lcBjhAZxElsrhUWBseqBvCvYdEX6u9JpnpL6tHzitdIxZnFLHKo3JMYmIxqf0kOHuTyVHUM-jDyksCYscOOwki45cz_PW5ny17wQ4wnAiNuJQ1zCjN1bITfrLJmeXaCDMoVzvGpOYLr1J7oWTs5Ow_ODUVaYnjt73WN6dVyKMSKHtYchEk9ZvhlfbPo2flMn2bx_AMOHkopEDmrWZOQApGemZb7rm3y8cI6LoHahPzw0wSlqdTpcMLKi3YRzGqfpaWpuMUPJd-vo4neKOXmPc0hRL79f5D0_WeIiIeyvoA",
+  "jwtPayload": {
+    "sub": "3694882463269585268",
+    "openId": "3694882463269585268",
+    "iss": "https://gric-mid-inner.geely.com/ms-auth-service/inner/v1.0/oauth/info",
+    "typ": "Bearer",
+    "env": "PROD",
+    "userId": "12921854",
+    "deviceId": "a0fecfde-af37-4bee-b646-fd96ad5cae5a",
+    "sid": "1e96f916-e89d-429b-85cd-a83378bfa67d",
+    "aud": "auth_client_lynkco_phone",
+    "acr": "1",
+    "nbf": 1794536073,
+    "azp": "auth_client_lynkco_phone",
+    "scope": "",
+    "exp": 1795140873,
+    "session_state": "1e96f916-e89d-429b-85cd-a83378bfa67d",
+    "iat": 1794536073,
+    "brand": "LYNKCO",
+    "jti": "d3776e1e-951b-42b6-8bb3-42cb8e21062e"
+  }
+}
