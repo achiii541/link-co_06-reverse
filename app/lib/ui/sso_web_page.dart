@@ -1,14 +1,10 @@
-import 'dart:convert';
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-const bg = Color(0xFF000000);
-const cardC = Color(0xFF1A1A1E);
-const textPri = Color(0xFFF5F5F7);
-const textSec = Color(0xFF8E8E93);
-const accentC = Color(0xFF9EB1C7);
+import 'theme.dart';
 
 /// 官方 SSO 网页登录（实验模式）：
 /// WebView 加载 sso.lynkco.com 官方登录页（滑块/短信/密码全部由官方页面处理），
@@ -123,55 +119,74 @@ class _SsoWebViewPageState extends State<SsoWebViewPage> {
       ..loadRequest(Uri.parse('https://sso.lynkco.com/customer/login'));
   }
 
+  Future<void> _copyLog() async {
+    final sp = await SharedPreferences.getInstance();
+    await Clipboard.setData(ClipboardData(text: sp.getString('sso_capture_log') ?? ''));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('捕获日志已复制到剪贴板')));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: bg,
+      backgroundColor: AppColors.bg,
       appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(CupertinoIcons.chevron_back, size: 24),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
         title: const Text('官方网页登录'),
-        backgroundColor: bg,
         actions: [
           IconButton(
-            icon: const Icon(Icons.save_outlined, size: 20),
+            onPressed: _copyLog,
             tooltip: '复制捕获日志',
-            onPressed: () async {
-              final sp = await SharedPreferences.getInstance();
-              await Clipboard.setData(
-                  ClipboardData(text: sp.getString('sso_capture_log') ?? ''));
-              if (mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-                    behavior: SnackBarBehavior.floating,
-                    content: Text('捕获日志已复制到剪贴板')));
-              }
-            },
+            icon: const Icon(CupertinoIcons.doc_on_doc, size: 20, color: AppColors.label),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('完成', style: TextStyle(color: accentC)),
+            child: const Text('完成',
+                style: TextStyle(color: AppColors.accent, fontSize: 16, fontWeight: FontWeight.w600)),
           ),
         ],
       ),
       body: Column(children: [
         const Padding(
-          padding: EdgeInsets.all(8),
+          padding: EdgeInsets.fromLTRB(16, 4, 16, 8),
           child: Text('在官方登录页完成登录（滑块/短信/密码均可）。\n登录成功后页面会自动跳转，凭证会被自动截获保存。',
-              style: TextStyle(color: textSec, fontSize: 11)),
+              textAlign: TextAlign.center,
+              style: TextStyle(color: AppColors.secondary, fontSize: 12, height: 1.45)),
         ),
-        Expanded(child: WebViewWidget(controller: _controller)),
+        Expanded(
+          child: Container(
+            margin: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: BoxDecoration(
+              color: AppColors.surface,
+              borderRadius: BorderRadius.circular(18),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: WebViewWidget(controller: _controller),
+          ),
+        ),
         Container(
-          height: 110,
-          color: cardC,
-          padding: const EdgeInsets.all(8),
-          child: ListView(children: [
-            for (final e in _events)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 2),
-                child: Text(e,
-                    style: const TextStyle(color: textSec, fontSize: 10),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis),
-              ),
-          ]),
+          height: 104,
+          margin: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: _events.isEmpty
+              ? const Center(child: Text('等待捕获日志…', style: AppText.caption))
+              : ListView(children: [
+                  for (final e in _events)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 2),
+                      child: Text(e,
+                          style: const TextStyle(color: AppColors.secondary, fontSize: 10),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis),
+                    ),
+                ]),
         ),
       ]),
     );

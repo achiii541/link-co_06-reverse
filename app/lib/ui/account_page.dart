@@ -1,21 +1,13 @@
+import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:flutter/material.dart';
 
 import '../core/appauth.dart';
 import '../core/token.dart';
+import 'car_widgets.dart';
+import 'theme.dart';
 
-const bg = Color(0xFF000000);
-const cardC = Color(0xFF1A1A1E);
-const cardC2 = Color(0xFF202026);
-const borderC = Color(0xFF2A2A30);
-const textPri = Color(0xFFF5F5F7);
-const textSec = Color(0xFF8E8E93);
-const textTri = Color(0xFF636366);
-const accentC = Color(0xFF9EB1C7);
-const greenC = Color(0xFF7FB77E);
-const orangeC = Color(0xFFD0A06A);
-const redC = Color(0xFFC76A6A);
-
-/// 账号页：资料 + 会话状态 + 登出
+/// 账号页：资料头部 + 登录会话 + 车控凭证（GRIC JWT）+ 退出。
+/// 布局原则：信息分层（主行/副行各自单行省略），按钮不与文字挤在一行，避免换行挤压。
 class AccountPage extends StatefulWidget {
   final TokenStore tokens;
   final VoidCallback onChanged;
@@ -70,7 +62,10 @@ class _AccountPageState extends State<AccountPage> {
   }
 
   Future<void> _manualRefresh() async {
-    setState(() { _busy = true; _note = '续期中…'; });
+    setState(() {
+      _busy = true;
+      _note = '续期中…';
+    });
     final ok = await widget.tokens.refreshSsoSession();
     if (!mounted) return;
     setState(() {
@@ -81,22 +76,12 @@ class _AccountPageState extends State<AccountPage> {
   }
 
   Future<void> _logout() async {
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (_) => AlertDialog(
-        backgroundColor: cardC,
-        title: const Text('退出登录', style: TextStyle(color: textPri)),
-        content: const Text('将清除本机的 SSO 登录凭证。车控页仍可用 root/内置 token。',
-            style: TextStyle(color: textSec)),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('取消')),
-          FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: redC),
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('退出', style: TextStyle(color: Colors.black)),
-          ),
-        ],
-      ),
+    final ok = await showIosConfirmDialog(
+      context,
+      title: '退出登录',
+      message: '将清除本机的 SSO 登录凭证。车控页仍可用 root/内置 token。',
+      confirm: '退出',
+      destructive: true,
     );
     if (ok != true) return;
     await widget.tokens.logoutSso();
@@ -106,97 +91,218 @@ class _AccountPageState extends State<AccountPage> {
 
   @override
   Widget build(BuildContext context) {
+    final name = (_nickname != null && _nickname!.isNotEmpty) ? _nickname! : '领克用户';
+    final mobile = _mobile ?? '';
     return Scaffold(
-      backgroundColor: bg,
-      appBar: AppBar(title: const Text('账号'), backgroundColor: bg),
+      backgroundColor: AppColors.bg,
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(CupertinoIcons.chevron_back, size: 24),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        title: const Text('账号'),
+      ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+        physics: const BouncingScrollPhysics(),
         children: [
-          // 资料
-          Container(
-            padding: const EdgeInsets.all(18),
-            decoration: BoxDecoration(color: cardC, borderRadius: BorderRadius.circular(18)),
-            child: Row(children: [
-              ClipOval(
-                child: (_avatar != null && _avatar!.isNotEmpty)
-                    ? Image.network(_avatar!, width: 56, height: 56, fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => _avatarPlaceholder())
-                    : _avatarPlaceholder(),
-              ),
-              const SizedBox(width: 14),
-              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(_nickname ?? _mobile ?? '…',
-                    style: const TextStyle(color: textPri, fontSize: 17, fontWeight: FontWeight.w600)),
-                if (_nickname != null && _mobile != null)
-                  Padding(padding: const EdgeInsets.only(top: 3),
-                      child: Text(_mobile!, style: const TextStyle(color: textTri, fontSize: 12))),
-              ])),
-            ]),
-          ),
-          const SizedBox(height: 14),
-          // SSO 会话
-          _card('SSO 登录会话', [
-            _kv('状态', _ssoAlive ? '已登录' : '未登录', valueColor: _ssoAlive ? greenC : redC),
-            _kv('手机号', _mobile ?? '—'),
-            _kv('续期', 'refreshToken 约 30 天有效，启动时自动续期'),
-          ], action: TextButton(
-            onPressed: _busy ? null : _manualRefresh,
-            child: const Text('立即续期', style: TextStyle(color: accentC)),
-          )),
-          const SizedBox(height: 14),
-          // 车控凭证
-          _card('车控凭证（GRIC JWT）', [
-            _kv('有效期至', _gricExp ?? '—'),
-            _kv('当前来源', _gricSource),
-            const SizedBox(height: 6),
-            const Text('来源优先级：root 读取官方App → refreshToken 自续期 → 本地缓存 → 内置',
-                style: TextStyle(color: textTri, fontSize: 11)),
-          ]),
-          if (_note.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 10),
-              child: Text(_note, style: const TextStyle(color: textSec, fontSize: 12)),
-            ),
-          const SizedBox(height: 14),
-          FilledButton(
-            style: FilledButton.styleFrom(
-                backgroundColor: cardC,
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                side: const BorderSide(color: borderC)),
-            onPressed: _logout,
-            child: const Text('退出登录', style: TextStyle(color: redC)),
-          ),
+          _profileCard(name, mobile),
+          const SizedBox(height: 20),
+          const SectionHeader('登录会话', padding: EdgeInsets.fromLTRB(4, 0, 4, 8)),
+          _sessionCard(),
+          const SizedBox(height: 20),
+          const SectionHeader('车控凭证（GRIC JWT）', padding: EdgeInsets.fromLTRB(4, 0, 4, 8)),
+          _gricCard(),
+          if (_note.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            _noteRow(),
+          ],
+          const SizedBox(height: 24),
+          _logoutButton(),
         ],
       ),
     );
   }
 
-  Widget _avatarPlaceholder() => Container(
-        width: 56, height: 56, color: cardC2,
-        child: const Icon(Icons.account_circle_rounded, size: 34, color: textSec),
+  // ==================== 资料头部 ====================
+  Widget _profileCard(String name, String mobile) {
+    return IosCard(
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
+      child: Column(children: [
+        Row(children: [
+          ClipOval(
+            child: (_avatar != null && _avatar!.isNotEmpty)
+                ? Image.network(_avatar!, width: 60, height: 60, fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => _avatarPlaceholder())
+                : _avatarPlaceholder(),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: AppColors.label)),
+              const SizedBox(height: 5),
+              Row(children: [
+                if (mobile.isNotEmpty) ...[
+                  Text(_formatMobile(mobile),
+                      style: const TextStyle(fontSize: 13.5, color: AppColors.secondary)),
+                  const SizedBox(width: 8),
+                ],
+                StatusPill(_ssoAlive ? '已登录' : '未登录',
+                    color: _ssoAlive ? AppColors.green : AppColors.red,
+                    icon: _ssoAlive ? CupertinoIcons.checkmark_circle_fill : CupertinoIcons.xmark_circle_fill,
+                    small: true),
+              ]),
+            ]),
+          ),
+        ]),
+        const SizedBox(height: 14),
+        InkWell(
+          onTap: _busy ? null : _manualRefresh,
+          borderRadius: BorderRadius.circular(12),
+          child: Ink(
+            height: 42,
+            decoration: BoxDecoration(
+              color: AppColors.fill,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              if (_busy)
+                const SizedBox(
+                    width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.label))
+              else
+                const Icon(CupertinoIcons.arrow_clockwise, size: 15, color: AppColors.label),
+              const SizedBox(width: 6),
+              Text(_busy ? '续期中…' : '立即续期',
+                  style: TextStyle(
+                      fontSize: 14.5,
+                      fontWeight: FontWeight.w600,
+                      color: _busy ? AppColors.tertiary : AppColors.label)),
+            ]),
+          ),
+        ),
+      ]),
+    );
+  }
+
+  // ==================== 登录会话 ====================
+  Widget _sessionCard() {
+    return IosCard(
+      padding: EdgeInsets.zero,
+      child: Column(children: [
+        SettingRow(
+          icon: CupertinoIcons.person_fill,
+          iconBg: AppColors.green,
+          title: 'SSO 登录会话',
+          value: _ssoAlive ? '已登录' : '未登录',
+          valueColor: _ssoAlive ? AppColors.green : AppColors.red,
+        ),
+        SettingRow(
+          icon: CupertinoIcons.phone_fill,
+          iconBg: AppColors.accent,
+          title: '手机号',
+          value: _mobile ?? '—',
+        ),
+        SettingRow(
+          icon: CupertinoIcons.arrow_2_squarepath,
+          iconBg: AppColors.indigo,
+          title: '自动续期',
+          value: '每次启动自动续期',
+          showDivider: false,
+        ),
+        paddingText('refreshToken 约 30 天有效；每次打开 App 会自动续期，失败时请重新登录。'),
+      ]),
+    );
+  }
+
+  // ==================== GRIC 凭证 ====================
+  Widget _gricCard() {
+    return IosCard(
+      padding: EdgeInsets.zero,
+      child: Column(children: [
+        SettingRow(
+          icon: CupertinoIcons.lock_shield_fill,
+          iconBg: AppColors.teal,
+          title: '有效期至',
+          value: _gricExp ?? '—',
+        ),
+        SettingRow(
+          icon: CupertinoIcons.arrow_2_squarepath,
+          iconBg: AppColors.orange,
+          title: '当前来源',
+          value: _gricSource,
+          showDivider: false,
+        ),
+        paddingText('来源优先级：refreshToken 自续期 → SSO 桥铸造 → root 读取 → 本地缓存 → 内置兜底'),
+      ]),
+    );
+  }
+
+  Widget paddingText(String text) => Padding(
+        padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Text(text, style: AppText.caption.copyWith(height: 1.5, color: AppColors.secondary)),
+        ),
       );
 
-  Widget _card(String title, List<Widget> children, {Widget? action}) => Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(color: cardC, borderRadius: BorderRadius.circular(14)),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
-            Expanded(child: Text(title,
-                style: const TextStyle(color: textPri, fontSize: 14, fontWeight: FontWeight.w600))),
-            if (action != null) action,
+  Widget _noteRow() {
+    final failed = _note.contains('失败');
+    final c = failed ? AppColors.orange : AppColors.green;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+      decoration: BoxDecoration(
+        color: c.withValues(alpha: .08),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: c.withValues(alpha: .2), width: 0.8),
+      ),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Icon(failed ? CupertinoIcons.exclamationmark_circle_fill : CupertinoIcons.checkmark_circle_fill,
+            size: 16, color: c),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(_note, style: TextStyle(color: c, fontSize: 12.5, height: 1.4, fontWeight: FontWeight.w500)),
+        ),
+      ]),
+    );
+  }
+
+  Widget _logoutButton() {
+    return Material(
+      color: AppColors.surface,
+      borderRadius: BorderRadius.circular(AppRadius.card),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: _logout,
+        child: const SizedBox(
+          height: 52,
+          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Icon(CupertinoIcons.square_arrow_right, size: 17, color: AppColors.red),
+            SizedBox(width: 7),
+            Text('退出登录', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.red)),
           ]),
-          const SizedBox(height: 10),
-          ...children,
-        ]),
-      );
+        ),
+      ),
+    );
+  }
 
-  Widget _kv(String k, String v, {Color? valueColor}) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(k, style: const TextStyle(color: textTri, fontSize: 12)),
-          const Spacer(),
-          Flexible(child: Text(v, textAlign: TextAlign.right,
-              style: TextStyle(color: valueColor ?? textPri, fontSize: 12))),
-        ]),
+  static String _formatMobile(String m) {
+    if (m.length == 11) return '${m.substring(0, 3)} **** ${m.substring(7)}';
+    return m;
+  }
+
+  Widget _avatarPlaceholder() => Container(
+        width: 60,
+        height: 60,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF3C7A67), Color(0xFF1F4A3D)],
+          ),
+        ),
+        child: const Icon(CupertinoIcons.person_fill, size: 30, color: Colors.white),
       );
 }

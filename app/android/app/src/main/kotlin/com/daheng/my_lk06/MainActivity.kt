@@ -61,6 +61,118 @@ class MainActivity : FlutterActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL)
             .setMethodCallHandler { call, result ->
                 when (call.method) {
+                    // ===== 蓝牙数字钥匙桥接（无 root）=====
+                    "dkStatus" -> {
+                        try {
+                            result.success(DkBridge.dkStatus(applicationContext))
+                        } catch (e: Exception) {
+                            result.error("DK_STATUS_FAIL", e.message, null)
+                        }
+                    }
+                    "dkEnableBluetooth" -> {
+                        try {
+                            result.success(DkBridge.enableBluetooth())
+                        } catch (e: Exception) {
+                            result.error("DK_BT_FAIL", e.message, null)
+                        }
+                    }
+                    "dkScanAndWake" -> {
+                        val timeout = call.argument<Int>("timeoutMs") ?: 12000
+                        DkBridge.scanAndWake(applicationContext, timeout) { map ->
+                            runOnUiThread { result.success(map) }
+                        }
+                    }
+                    "dkReadNotification" -> {
+                        try {
+                            result.success(DkBridge.readDkNotification(applicationContext))
+                        } catch (e: Exception) {
+                            result.error("DK_NOTIF_FAIL", e.message, null)
+                        }
+                    }
+                    "dkTriggerControl" -> {
+                        val want = call.argument<String>("want") ?: "lock"
+                        try {
+                            result.success(DkBridge.triggerDkControl(applicationContext, want))
+                        } catch (e: Exception) {
+                            result.error("DK_CTRL_FAIL", e.message, null)
+                        }
+                    }
+                    "openOfficialApp" -> result.success(DkBridge.launchOfficial(applicationContext))
+                    "openOfficialRoute" -> {
+                        val url = call.argument<String>("url") ?: ""
+                        val ok = if (url.isNotEmpty()) DkBridge.openOfficialRoute(applicationContext, url) else false
+                        result.success(ok)
+                    }
+                    "openOfficialActivity" -> {
+                        val cls = call.argument<String>("cls") ?: ""
+                        val ok = if (cls.isNotEmpty()) DkBridge.openOfficialActivity(applicationContext, cls) else false
+                        result.success(ok)
+                    }
+                    "openNotificationSettings" -> result.success(DkBridge.openNotificationAccessSettings(applicationContext))
+                    "openBlePermissionSettings" -> {
+                        try {
+                            val i = android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                            i.data = android.net.Uri.parse("package:$packageName")
+                            i.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                            startActivity(i)
+                            result.success(true)
+                        } catch (e: Exception) {
+                            result.success(false)
+                        }
+                    }
+                    "requestBlePermissions" -> {
+                        try {
+                            if (android.os.Build.VERSION.SDK_INT >= 31) {
+                                requestPermissions(
+                                    arrayOf(
+                                        android.Manifest.permission.BLUETOOTH_SCAN,
+                                        android.Manifest.permission.BLUETOOTH_CONNECT
+                                    ), 9401
+                                )
+                            } else {
+                                @Suppress("DEPRECATION")
+                                requestPermissions(
+                                    arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION), 9401
+                                )
+                            }
+                            result.success(true)
+                        } catch (e: Exception) {
+                            result.success(false)
+                        }
+                    }
+                    // ===== BLE 数字钥匙直连（RPA 自动泊车，不依赖官方 App）=====
+                    "bleStart" -> {
+                        val key = HashMap<String, String>()
+                        (call.argument<Map<String, String>>("key") ?: emptyMap()).forEach { (k, v) -> key[k] = v }
+                        DkBleManager.start(applicationContext, key) { map -> runOnUiThread { result.success(map) } }
+                    }
+                    "bleStop" -> {
+                        DkBleManager.stop()
+                        result.success(true)
+                    }
+                    "bleStatus" -> result.success(DkBleManager.status())
+                    "bleControl" -> {
+                        val cmd = call.argument<Int>("cmd") ?: 0
+                        DkBleManager.sendControlCmd(cmd) { map -> runOnUiThread { result.success(map) } }
+                    }
+                    "bleRpaPrepare" -> DkBleManager.prepareRpa { map -> runOnUiThread { result.success(map) } }
+                    "bleRpaParkIn" -> DkBleManager.startParkIn { map -> runOnUiThread { result.success(map) } }
+                    "bleRpaHoldStart" -> {
+                        val dir = call.argument<Int>("dir") ?: 1
+                        DkBleManager.startHold(dir) { map -> runOnUiThread { result.success(map) } }
+                    }
+                    "bleRpaHoldStop" -> DkBleManager.stopHold { map -> runOnUiThread { result.success(map) } }
+                    "bleRpaPause" -> DkBleManager.pauseRpa { map -> runOnUiThread { result.success(map) } }
+                    "bleRpaContinue" -> DkBleManager.continueRpa { map -> runOnUiThread { result.success(map) } }
+                    "bleRpaExit" -> {
+                        val mode = call.argument<String>("mode") ?: "cancel"
+                        DkBleManager.exitRpa(mode) { map -> runOnUiThread { result.success(map) } }
+                    }
+                    // ===== 本地 3D 车模资源服务（WebView 通过 http://127.0.0.1:port/ 访问 hero3d）=====
+                    "assetServerUrl" -> {
+                        val p = AssetServer.ensureStarted(applicationContext)
+                        result.success(if (p > 0) "http://127.0.0.1:$p" else "")
+                    }
                     "readLoginToken" -> io.execute {
                         try {
                             val p = ProcessBuilder("su", "-c", "cat $MOD_LOGIN")

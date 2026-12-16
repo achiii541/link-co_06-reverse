@@ -81,9 +81,10 @@ class GricClient {
         _signedHeaders(method, path, query: query, bodyStr: bodyStr, jwt: jwt);
     final base = host ?? gricHfHost;
     final url = Uri.parse('$base$path${query.isEmpty ? '' : '?$query'}');
-    final resp = method == 'GET'
-        ? await http.get(url, headers: headers)
-        : await http.post(url, headers: headers, body: bodyStr);
+    final resp = await (method == 'GET'
+            ? http.get(url, headers: headers)
+            : http.post(url, headers: headers, body: bodyStr))
+        .timeout(const Duration(seconds: 15));
     if (resp.statusCode != 200) {
       throw GricException('HTTP${resp.statusCode}', resp.body.substring(0, resp.body.length.clamp(0, 120)));
     }
@@ -118,6 +119,21 @@ class GricClient {
     } catch (_) {
       // 档案失败不影响车况
     }
+    return null;
+  }
+
+  /// 车辆能力集（如 T_RPA_1_1 表示支持遥控泊车）——失败不影响主流程
+  Future<Map<String, String>?> fetchCapabilities() async {
+    try {
+      final j = await _run('GET',
+          '/ms-vehicle-capability-set/api/app/v1/vehicle/capability/available');
+      final d = j['data'];
+      if (j['code'] == '0' && d is Map) {
+        final out = <String, String>{};
+        d.forEach((k, v) => out['$k'] = '$v');
+        return out;
+      }
+    } catch (_) {}
     return null;
   }
 
@@ -210,10 +226,15 @@ class GricClient {
     return data is Map<String, dynamic> ? data : <String, dynamic>{};
   }
 
-  /// 下发车控指令，返回 sessionId
-  Future<String> sendCommand(String serviceId, {String? command}) async {
+  /// 下发车控指令，返回 sessionId。
+  /// [serviceParameters] 为可选的 {key, value} 参数数组（复合空调/座椅/车窗指令需要）。
+  Future<String> sendCommand(String serviceId,
+      {String? command, List<Map<String, String>>? serviceParameters}) async {
     final body = <String, dynamic>{'vin': vin, 'serviceId': serviceId};
     if (command != null) body['command'] = command;
+    if (serviceParameters != null && serviceParameters.isNotEmpty) {
+      body['serviceParameters'] = serviceParameters;
+    }
     final bodyStr = jsonEncode(body);
     final j = await _run('POST', '/ms-remote-control/api/v1.0/remoteControl/control',
         bodyStr: bodyStr);
@@ -223,6 +244,53 @@ class GricClient {
     }
     if (j['code'] == '0') return '';
     throw GricException('${j['code']}', '${j['msg'] ?? '指令下发失败'}');
+  }
+
+  /// 极速升温：复合温控指令 —— 空调最高温 28.5℃ + 主副驾座椅加热 3 档。
+  /// 官方提示：开启成功后 15 分钟自动关闭；持续时长 180 秒。
+  /// 兼容不同车型/后端的 serviceId 形态，按序尝试：RCE（国区历史命令族）
+  /// → RCE_2（新命令族）；两者失败后回退 RPC 普通空调。
+  Future<String> rapidHeat() => _sendRapid(true);
+
+  /// 极速降温：空调最低温 15.5℃ + 主副驾座椅通风 3 档（部分地区还会开窗通风）。
+  Future<String> rapidCool() => _sendRapid(false);
+
+  Future<String> _sendRapid(bool heat) async {
+    final temp = heat ? '28.5' : '15.5';
+    final level = '3';
+    final seatKey = heat ? 'rce.heat' : 'rce.ventilation';
+    final params = <Map<String, String>>[
+      {'key': 'rce.conditioner', 'value': '1'},
+      {'key': 'rce.temp', 'value': temp},
+      {'key': seatKey, 'value': 'front-left'},
+      {'key': 'rce.level', 'value': level},
+    ];
+    final fallbackParams = <Map<String, String>>[
+      {'key': seatKey, 'value': 'front-right'},
+      {'key': 'rce.level', 'value': level},
+    ];
+    Object? lastErr;
+    for (final sid in const ['RCE', 'RCE_2', 'RPC']) {
+      try {
+        final isRpc = sid == 'RPC';
+        final sidParams = isRpc
+            ? <Map<String, String>>[
+                {'key': 'rpc.temp', 'value': temp},
+              ]
+            : params;
+        final session = await sendCommand(sid, command: 'start', serviceParameters: sidParams);
+        // 若服务端受理，补发副驾座椅指令（不同后端对单条指令的座椅字段支持不同）。
+        if (!isRpc && session.isNotEmpty) {
+          try {
+            await sendCommand(sid, command: 'start', serviceParameters: fallbackParams);
+          } catch (_) {}
+        }
+        return session;
+      } catch (e) {
+        lastErr = e;
+      }
+    }
+    throw lastErr ?? GricException('ERR', '极速指令下发失败');
   }
 
   /// 查询指令执行结果（status: 0=处理中）

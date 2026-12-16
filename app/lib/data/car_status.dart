@@ -210,23 +210,57 @@ class VehicleInfo {
 }
 
 /// 车控指令族（同款调用换 serviceId；command 用于 RES 的 start/stop）
+/// [kind] 区分指令类型：普通 serviceId 指令 / 极速升温 / 极速降温 / 自动泊车。
 class CarCommand {
   final String serviceId;
   final String? command;
   final String label;
   final String confirmText;
   final bool dangerous; // 解锁/后备箱/熄火类需要强调
+  final String kind; // 'cmd' | 'rapidHeat' | 'rapidCool' | 'rpa'
   const CarCommand(this.serviceId, this.label, this.confirmText,
-      {this.command, this.dangerous = false});
+      {this.command, this.dangerous = false, this.kind = 'cmd'});
 }
 
+const kCmdLock = CarCommand('RDL', '锁车', '确认锁定全部车门？');
+const kCmdUnlock = CarCommand('RDU', '解锁', '解锁后车门可打开，确认解锁？', dangerous: true);
+const kCmdFind = CarCommand('RHL', '寻车', '车辆将鸣笛并闪灯，确认寻车？');
+const kCmdTrunk = CarCommand('RTL', '后备箱', '确认开启后备箱？', dangerous: true);
+const kCmdStart = CarCommand('RES', '远程启动', '确认远程启动发动机并开启空调？');
+const kCmdAc = CarCommand('RPC', '空调', '确认开启远程空调？');
+const kCmdStop = CarCommand('RES', '熄火', '确认远程熄火并关闭空调？',
+    command: 'stop', dangerous: true);
+
+// 极速温控：官方说明为「开启空调并设置最高/最低温运行，15 分钟后自动关闭」
+const kCmdRapidHeat = CarCommand('PAATHERM', '极速升温', '将开启空调最高温 + 座椅加热 3 档，约 15 分钟后自动关闭。确认开启极速升温？',
+    kind: 'rapidHeat');
+const kCmdRapidCool = CarCommand('PAATHERM', '极速降温', '将开启空调最低温 + 座椅通风 3 档，约 15 分钟后自动关闭。确认开启极速降温？',
+    kind: 'rapidCool');
+
+// 自动泊车：官方通过蓝牙数字钥匙链路（GLBLE SDK）执行，需手机蓝牙）连接车辆后操作。
+const kCmdRpa = CarCommand('RPA', '自动泊车', '遥控泊车需要手机蓝牙连接车辆，并在车旁 10 米内操作。确认前往泊车？',
+    kind: 'rpa');
+
 const kCommands = <CarCommand>[
-  CarCommand('RDL', '落锁', '确认锁车？'),
-  CarCommand('RDU', '解锁', '确认解锁？解锁后车门可打开', dangerous: true),
-  CarCommand('RHL', '寻车', '确认鸣笛闪灯寻车？'),
-  CarCommand('RTL', '后备箱', '确认开启后备箱？', dangerous: true),
-  CarCommand('RES', '远程启动', '确认远程启动发动机并开空调？'),
-  CarCommand('RPC', '开空调', '确认开启远程空调？'),
-  CarCommand('RES', '熄火·关空调', '确认远程熄火（关闭发动机和空调）？',
-      command: 'stop', dangerous: true),
+  kCmdLock,
+  kCmdUnlock,
+  kCmdFind,
+  kCmdTrunk,
+  kCmdStart,
+  kCmdAc,
+  kCmdStop,
+  kCmdRapidHeat,
+  kCmdRapidCool,
+  kCmdRpa,
 ];
+
+/// 车辆能力集（来自 /ms-vehicle-capability-set，可选）
+class VehicleCaps {
+  final Map<String, String> raw;
+  const VehicleCaps(this.raw);
+
+  bool get hasRpa => raw.containsKey('T_RPA_1_1') || raw.containsKey('T_RPA_1_2');
+  bool get hasAc => raw['C_RES_1'] == 'Y' || raw.containsKey('V_TSP_1');
+  /// 是否有远程空调能力（C_RWS 相关代表车窗/天窗，RCE 由能力集扩展隐式支持）
+  bool get hasClimate => raw.containsKey('C_RES_1') || raw['V_ENGINE_1'] == '1';
+}

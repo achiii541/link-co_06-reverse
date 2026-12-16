@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <title>领克 06 Remix Hero</title>
+  <style>
+    :root { color-scheme: dark light; background: transparent; }
+    html, body { margin:0; height:100%; background:transparent; overflow:hidden; }
+    #viewport { position:absolute; inset:0; touch-action:none; }
+    #curtain { position:absolute; inset:0; opacity:0; pointer-events:none; background:radial-gradient(ellipse 80% 75% at 50% 55%,#06080b 0%,#06080b 40%,rgba(6,8,11,.85) 60%,rgba(6,8,11,0) 100%); }
+    canvas { position:absolute; z-index:1; display:block; width:100%; height:100%; touch-action:none; }
+      html, body, #viewport { overflow:hidden !important; }
+    ::-webkit-scrollbar { display:none !important; width:0 !important; height:0 !important; }
+  </style>
+</head>
+<body data-theme="dark">
+  <div id="curtain"></div><div id="viewport"></div>
+  <div hidden><span id="status"></span><div class="title"><p></p></div><div class="note"></div><div class="paints"></div><span id="paintname"></span><input id="angle" type="range" min="-135" max="135"><output id="anglevalue"></output><button id="home"></button></div>
+  <script>
+  window.HeroHost = window.HeroHost || {
+    ready: function(v){ try{ if(window.CarNative) CarNative.postMessage("ready"); }catch(e){} },
+    failed: function(v){ try{ if(window.CarNative) CarNative.postMessage("failed|" + String(v)); }catch(e){} }
+  };
+</script>
+  <script src="vendor/playcanvas-stable.min.js"></script>
+  <script src="remix-website.js"></script>
+  <script src="remix-presentation.js"></script>
+  <script src="remix-loader.js"></script>
+</body>
+</html>
